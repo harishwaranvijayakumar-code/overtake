@@ -1,0 +1,21 @@
+{
+  "name": "overtake",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:proxy": "npm run dev --workspace=@overtake/proxy",
+    "dev:web": "npm run dev --workspace=@overtake/web",
+    "build": "npm run build --workspace=@overtake/web",
+    "start": "npm run start --workspace=@overtake/proxy",
+    "typecheck": "npm run typecheck --workspace=@overtake/proxy && npm run typecheck --workspace=@overtake/web",
+    "test": "npm run test --workspace=@overtake/proxy",
+    "benchmark": "node --import tsx experiments/run-benchmark.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
